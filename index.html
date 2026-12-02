@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pinnacle Global School | Chola, Bulandshahr — Admissions 2027-28</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Noto Sans Devanagari for crisp Hindi rendering -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Font Awesome for clean icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              800: '#162d59',
+              900: '#0f2042',
+              950: '#09142b'
+            },
+            gold: {
+              400: '#fbbf24',
+              500: '#f59e0b',
+              600: '#d97706'
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans Devanagari', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Smooth scrolling and subtle custom scrollbars for app-like feel */
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      background-color: #f1f5f9;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .tab-animate {
+      animation: fadeSlideUp 0.25s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="text-slate-800 antialiased pb-24">
+
+  <!-- Mobile App Centered Container (Max width on desktop, full width on mobile) -->
+  <div class="max-w-lg mx-auto bg-white min-h-screen shadow-xl relative overflow-x-hidden">
+
+    <!-- Subtle Add to Home Screen Tip Banner -->
+    <div id="pwaTipBanner" class="bg-amber-50 border-b border-amber-200 px-3 py-2 flex items-center justify-between text-xs text-amber-900">
+      <div class="flex items-center gap-2">
+        <span class="bg-amber-500 text-white w-5 h-5 rounded-full flex items-center justify-center flex-shrink-0">
+          <i class="fa-solid fa-mobile-screen text-[10px]"></i>
+        </span>
+        <span data-i18n="pwaTip">Tap browser menu &amp; "Add to Home Screen" to save as a School App!</span>
+      </div>
+      <button onclick="document.getElementById('pwaTipBanner').style.display='none'" class="text-amber-700 hover:text-amber-950 p-1" aria-label="Close banner">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+
+    <!-- Sticky Top App Header -->
+    <header class="sticky top-0 z-40 bg-navy-900 text-white px-4 py-3 shadow-md">
+      <div class="flex items-center justify-between gap-2">
+        <!-- School Logo & Title -->
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-gold-400 to-gold-600 flex items-center justify-center text-navy-950 font-extrabold text-lg shadow-inner flex-shrink-0">
+            PGS
+          </div>
+          <div class="truncate">
+            <h1 class="font-bold text-base sm:text-lg leading-tight truncate" data-i18n="schoolName">
+              Pinnacle Global School
+            </h1>
+            <p class="text-[11px] text-amber-300 font-medium flex items-center gap-1 truncate">
+              <i class="fa-solid fa-award text-[10px]"></i>
+              <span data-i18n="schoolSub">Chola, Bulandshahr • CBSE Affiliated</span>
+            </p>
+          </div>
+        </div>
+
+        <!-- Bilingual Toggle Pill (EN | हिंदी) -->
+        <div class="bg-navy-950 p-1 rounded-full border border-slate-700 flex items-center flex-shrink-0 shadow-inner" role="group" aria-label="Language Switcher">
+          <button id="btnEn" onclick="setLanguage('en')" class="px-2.5 py-1 rounded-full text-xs font-bold transition-all bg-gold-500 text-navy-950 shadow">
+            EN
+          </button>
+          <button id="btnHi" onclick="setLanguage('hi')" class="px-2.5 py-1 rounded-full text-xs font-bold transition-all text-slate-300 hover:text-white">
+            हिंदी
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative bg-gradient-to-b from-navy-900 via-navy-800 to-navy-900 text-white px-4 pt-5 pb-7 rounded-b-3xl shadow-lg">
+      <!-- Admission Session Badge -->
+      <div class="inline-flex items-center gap-1.5 bg-white/10 backdrop-blur-sm border border-white/20 px-3 py-1 rounded-full text-xs font-semibold text-amber-300 mb-3">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        <span data-i18n="heroBadge">Admissions Open: Session 2027–28</span>
+      </div>
+
+      <!-- Main Headline -->
+      <h2 class="text-2xl sm:text-[26px] font-extrabold leading-snug mb-2" data-i18n="heroTitle">
+        World-Class CBSE English Medium Education Right Near Your Home
+      </h2>
+      <p class="text-sm text-slate-200 leading-relaxed mb-5" data-i18n="heroDesc">
+        Empowering children of Chola &amp; surrounding villages with fluent English communication, strong moral values, and modern digital learning.
+      </p>
+
+      <!-- 4 Key Trust Badges Grid -->
+      <div class="grid grid-cols-2 gap-2.5 mb-5">
+        <div class="bg-white/10 border border-white/15 rounded-xl p-2.5 flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-lg bg-amber-500/20 text-amber-300 flex items-center justify-center flex-shrink-0">
+            <i class="fa-solid fa-graduation-cap"></i>
+          </div>
+          <span class="text-xs font-semibold leading-tight" data-i18n="badge1">CBSE English Medium</span>
+        </div>
+        <div class="bg-white/10 border border-white/15 rounded-xl p-2.5 flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-lg bg-emerald-500/20 text-emerald-300 flex items-center justify-center flex-shrink-0">
+            <i class="fa-solid fa-bus"></i>
+          </div>
+          <span class="text-xs font-semibold leading-tight" data-i18n="badge2">Safe GPS Bus Network</span>
+        </div>
+        <div class="bg-white/10 border border-white/15 rounded-xl p-2.5 flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-lg bg-sky-500/20 text-sky-300 flex items-center justify-center flex-shrink-0">
+            <i class="fa-solid fa-tv"></i>
+          </div>
+          <span class="text-xs font-semibold leading-tight" data-i18n="badge3">Digital Smart Classes</span>
+        </div>
+        <div class="bg-white/10 border border-white/15 rounded-xl p-2.5 flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-lg bg-rose-500/20 text-rose-300 flex items-center justify-center flex-shrink-0">
+            <i class="fa-solid fa-user-shield"></i>
+          </div>
+          <span class="text-xs font-semibold leading-tight" data-i18n="badge4">Personal Care &amp; CCTV</span>
+        </div>
+      </div>
+
+      <!-- Primary CTA Button -->
+      <a href="#enquirySection" class="w-full bg-gradient-to-r from-gold-400 to-gold-500 hover:from-gold-500 hover:to-gold-600 text-navy-950 font-bold text-sm py-3.5 px-4 rounded-xl shadow-lg flex items-center justify-center gap-2 transition active:scale-[0.99]">
+        <i class="fa-solid fa-calendar-check"></i>
+        <span data-i18n="heroCta">Book a Free Campus Visit / Admission Enquiry</span>
+      </a>
+    </section>
+
+    <!-- App Category Navigation Tabs -->
+    <nav class="sticky top-[62px] z-30 bg-white/95 backdrop-blur-md border-b border-slate-200 px-3 py-2.5 shadow-sm">
+      <div class="grid grid-cols-4 gap-1.5 bg-slate-100 p-1 rounded-xl">
+        <button onclick="switchTab('about')" id="tab-about" class="tab-btn py-2 px-1 rounded-lg text-[11px] sm:text-xs font-bold text-center transition bg-navy-900 text-white shadow-sm flex flex-col items-center gap-1">
+          <i class="fa-solid fa-school text-xs"></i>
+          <span data-i18n="navAbout">Vision</span>
+        </button>
+        <button onclick="switchTab('campus')" id="tab-campus" class="tab-btn py-2 px-1 rounded-lg text-[11px] sm:text-xs font-semibold text-center transition text-slate-600 hover:text-navy-900 flex flex-col items-center gap-1">
+          <i class="fa-solid fa-shield-halved text-xs"></i>
+          <span data-i18n="navCampus">Facilities</span>
+        </button>
+        <button onclick="switchTab('academics')" id="tab-academics" class="tab-btn py-2 px-1 rounded-lg text-[11px] sm:text-xs font-semibold text-center transition text-slate-600 hover:text-navy-900 flex flex-col items-center gap-1">
+          <i class="fa-solid fa-book-open text-xs"></i>
+          <span data-i18n="navAcademics">Classes</span>
+        </button>
+        <button onclick="switchTab('fees')" id="tab-fees" class="tab-btn py-2 px-1 rounded-lg text-[11px] sm:text-xs font-semibold text-center transition text-slate-600 hover:text-navy-900 flex flex-col items-center gap-1">
+          <i class="fa-solid fa-indian-rupee-sign text-xs"></i>
+          <span data-i18n="navFees">Fee &amp; Bus</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Dynamic Tab Content Container -->
+    <main class="px-4 pt-5 pb-4">
+
+      <!-- TAB 1: ABOUT & VISION -->
+      <div id="panel-about" class="tab-panel tab-animate space-y-4">
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4">
+          <div class="flex items-center gap-2 text-navy-900 font-bold text-base mb-2">
+            <span class="w-7 h-7 rounded-lg bg-navy-900 text-gold-400 flex items-center justify-center text-xs">
+              <i class="fa-solid fa-star"></i>
+            </span>
+            <h3 data-i18n="aboutHeading">Why Parents Trust Pinnacle Global School</h3>
+          </div>
+          <p class="text-sm text-slate-600 leading-relaxed mb-4" data-i18n="aboutIntro">
+            Located peacefully in Chola, Bulandshahr, we bridge the gap between rural heritage and global opportunities—ensuring your child never feels behind big-city students.
+          </p>
+
+          <!-- Key Pillars -->
+          <div class="space-y-3">
+            <div class="bg-white p-3.5 rounded-xl border border-slate-100 shadow-sm flex gap-3">
+              <div class="w-10 h-10 rounded-xl bg-blue-50 text-navy-800 flex items-center justify-center flex-shrink-0 text-base">
+                <i class="fa-solid fa-comments"></i>
+              </div>
+              <div>
+                <h4 class="font-bold text-sm text-navy-900" data-i18n="pillar1Title">Spoken English &amp; Confidence Building</h4>
+                <p class="text-xs text-slate-600 mt-0.5 leading-relaxed" data-i18n="pillar1Desc">
+                  Special daily conversation sessions so children from Hindi-speaking homes start speaking fluent English naturally without fear.
+                </p>
+              </div>
+            </div>
+
+            <div class="bg-white p-3.5 rounded-xl border border-slate-100 shadow-sm flex gap-3">
+              <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center flex-shrink-0 text-base">
+                <i class="fa-solid fa-hands-holding-child"></i>
+              </div>
+              <div>
+                <h4 class="font-bold text-sm text-navy-900" data-i18n="pillar2Title">Sanskar, Discipline &amp; Moral Values</h4>
+                <p class="text-xs text-slate-600 mt-0.5 leading-relaxed" data-i18n="pillar2Desc">
+                  Modern education rooted in Indian culture—respect for elders, morning assemblies, yoga, and disciplined habits.
+                </p>
+              </div>
+            </div>
+
+            <div class="bg-white p-3.5 rounded-xl border border-slate-100 shadow-sm flex gap-3">
+              <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center flex-shrink-0 text-base">
+                <i class="fa-solid fa-chalkboard-user"></i>
+              </div>
+              <div>
+                <h4 class="font-bold text-sm text-navy-900" data-i18n="pillar3Title">Dedicated &amp; Caring Faculty</h4>
+                <p class="text-xs text-slate-600 mt-0.5 leading-relaxed" data-i18n="pillar3Desc">
+                  Qualified CBSE teachers who give personal homework attention and regular parent-teacher progress updates.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Principal's Message Card -->
+        <div class="bg-gradient-to-br from-navy-900 to-navy-800 text-white rounded-2xl p-4 shadow-md">
+          <div class="flex items-center gap-3 mb-2.5">
+            <img src="https://placehold.co/100x100/fbbf24/0f2042?text=PGS" alt="Principal" class="w-12 h-12 rounded-full border-2 border-gold-400 object-cover" />
+            <div>
+              <span class="text-[10px] uppercase tracking-wider text-gold-400 font-bold" data-i18n="msgLabel">Message for Parents</span>
+              <h4 class="font-bold text-sm" data-i18n="msgAuthor">From the Principal's Desk</h4>
+            </div>
+          </div>
+          <p class="text-xs text-slate-200 italic leading-relaxed" data-i18n="msgQuote">
+            "Every child in Chola and nearby villages deserves the same quality CBSE education as metro cities. Visit our campus once, meet our teachers, and see the difference yourself."
+          </p>
+        </div>
+      </div>
+
+      <!-- TAB 2: CAMPUS & SAFETY -->
+      <div id="panel-campus" class="tab-panel hidden tab-animate space-y-4">
+        <div class="flex items-center justify-between">
+          <h3 class="font-bold text-base text-navy-900" data-i18n="campusHeading">Campus Facilities &amp; Child Safety</h3>
+          <span class="text-[11px] bg-emerald-100 text-emerald-800 font-semibold px-2.5 py-0.5 rounded-full" data-i18n="cctvBadge">100% CCTV Monitored</span>
+        </div>
+
+        <!-- Facility Cards with clean SVG/Placeholder Visuals -->
+        <div class="grid grid-cols-1 gap-3.5">
+          <!-- Card 1: Smart Classrooms -->
+          <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm">
+            <img src="https://placehold.co/600x260/162d59/fbbf24?text=Interactive+Smart+Classrooms" alt="Smart Classrooms" class="w-full h-36 object-cover" onerror="this.style.display='none'" />
+            <div class="p-3.5">
+              <div class="flex items-center gap-2 mb-1">
+                <i class="fa-solid fa-display text-navy-800"></i>
+                <h4 class="font-bold text-sm text-navy-900" data-i18n="fac1Title">Digital Smart Classrooms</h4>
+              </div>
+              <p class="text-xs text-slate-600 leading-relaxed" data-i18n="fac1Desc">
+                Audio-visual 3D lessons make Science, Maths, and English stories easy to understand and remember for every child.
+              </p>
+            </div>
+          </div>
+
+          <!-- Card 2: GPS Transport -->
+          <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm">
+            <img src="https://placehold.co/600x260/0f2042/34d399?text=GPS+Enabled+School+Buses" alt="GPS School Buses" class="w-full h-36 object-cover" onerror="this.style.display='none'" />
+            <div class="p-3.5">
+              <div class="flex items-center gap-2 mb-1">
+                <i class="fa-solid fa-route text-emerald-600"></i>
+                <h4 class="font-bold text-sm text-navy-900" data-i18n="fac2Title">Safe GPS Buses &amp; Female Attendants</h4>
+              </div>
+              <p class="text-xs text-slate-600 leading-relaxed" data-i18n="fac2Desc">
+                Door-to-door pickup covering Chola, Sikandrabad road, Kakod, and 25+ nearby villages with trained drivers and caretakers.
+              </p>
+            </div>
+          </div>
+
+          <!-- Card 3: Labs & Library -->
+          <div class="grid grid-cols-2 gap-3">
+            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5">
+              <div class="w-9 h-9 rounded-xl bg-indigo-100 text-indigo-700 flex items-center justify-center mb-2">
+                <i class="fa-solid fa-flask-vial"></i>
+              </div>
+              <h4 class="font-bold text-xs text-navy-900 mb-1" data-i18n="fac3Title">Science &amp; Computer Labs</h4>
+              <p class="text-[11px] text-slate-600 leading-snug" data-i18n="fac3Desc">
+                Modern CBSE practical labs and high-speed computer education from primary classes.
+              </p>
+            </div>
+
+            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5">
+              <div class="w-9 h-9 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center mb-2">
+                <i class="fa-solid fa-futbol"></i>
+              </div>
+              <h4 class="font-bold text-xs text-navy-900 mb-1" data-i18n="fac4Title">Lush Green Playground</h4>
+              <p class="text-[11px] text-slate-600 leading-snug" data-i18n="fac4Desc">
+                Spacious sports ground for Cricket, Football, Athletics, Kho-Kho, and safe kids' play zone.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: ACADEMICS & GRADE EXPLORER -->
+      <div id="panel-academics" class="tab-panel hidden tab-animate space-y-4">
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4">
+          <h3 class="font-bold text-base text-navy-900 mb-1" data-i18n="acadHeading">Explore Grade-Wise Admission Details</h3>
+          <p class="text-xs text-slate-600 mb-3" data-i18n="acadSub">
+            Select your child's class below to check age eligibility, learning approach, and required documents.
+          </p>
+
+          <!-- Interactive Grade Dropdown -->
+          <label for="gradeSelect" class="block text-xs font-bold text-navy-900 mb-1.5" data-i18n="selectGradeLabel">Select Class (Nursery to Class 12):</label>
+          <select id="gradeSelect" onchange="updateGradeDetails()" class="w-full bg-white border-2 border-navy-800 rounded-xl px-3.5 py-2.5 text-sm font-semibold text-navy-900 focus:outline-none focus:ring-2 focus:ring-gold-500">
+            <option value="pre">Pre-Primary (Nursery / LKG / UKG)</option>
+            <option value="primary">Primary Wing (Class 1 to Class 5)</option>
+            <option value="middle">Middle Wing (Class 6 to Class 8)</option>
+            <option value="secondary">Secondary Wing (Class 9 &amp; Class 10)</option>
+            <option value="senior">Senior Secondary (Class 11 &amp; Class 12 - Science/Commerce/Arts)</option>
+          </select>
+
+          <!-- Dynamic Grade Details Box -->
+          <div id="gradeDetailsBox" class="mt-4 bg-white border border-slate-200 rounded-xl p-3.5 space-y-2.5 shadow-sm">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Supportive Transition Note for Village Parents -->
+        <div class="bg-amber-50 border border-amber-200 rounded-2xl p-3.5 flex gap-3">
+          <i class="fa-solid fa-lightbulb text-amber-600 text-lg mt-0.5"></i>
+          <div>
+            <h4 class="font-bold text-xs text-amber-950" data-i18n="bridgeTitle">Switching from a Hindi Medium School?</h4>
+            <p class="text-xs text-amber-900 mt-0.5 leading-relaxed" data-i18n="bridgeDesc">
+              No need to worry! Our teachers provide extra Bridge Classes in English &amp; Maths so students transferring from Hindi-medium schools adjust smoothly within 2 months.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 4: FEE & TRANSPORT CHECKER -->
+      <div id="panel-fees" class="tab-panel hidden tab-animate space-y-4">
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-3.5">
+          <div>
+            <h3 class="font-bold text-base text-navy-900" data-i18n="feeHeading">Instant Fee &amp; Bus Route Estimator</h3>
+            <p class="text-xs text-slate-600 mt-0.5" data-i18n="feeSub">
+              Affordable, transparent CBSE fee structure with zero hidden charges.
+            </p>
+          </div>
+
+          <!-- Class Selector for Fee -->
+          <div>
+            <label class="block text-xs font-bold text-navy-900 mb-1" data-i18n="feeClassLabel">1. Choose Student's Class:</label>
+            <select id="feeClassSelect" onchange="calculateFeeEstimate()" class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2.5 text-sm font-medium text-slate-800">
+              <option value="pre">Nursery – UKG</option>
+              <option value="1to5">Class 1 – Class 5</option>
+              <option value="6to8">Class 6 – Class 8</option>
+              <option value="9to10">Class 9 – Class 10</option>
+              <option value="11to12">Class 11 – Class 12</option>
+            </select>
+          </div>
+
+          <!-- Transport Distance Selector -->
+          <div>
+            <label class="block text-xs font-bold text-navy-900 mb-1" data-i18n="feeBusLabel">2. School Bus Requirement:</label>
+            <select id="feeBusSelect" onchange="calculateFeeEstimate()" class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2.5 text-sm font-medium text-slate-800">
+              <option value="none">Self Drop / Chola Local (No Bus Needed)</option>
+              <option value="zone1">Nearby Villages (0 – 6 km radius)</option>
+              <option value="zone2">Extended Routes (6 – 14 km radius)</option>
+            </select>
+          </div>
+
+          <!-- Result Card -->
+          <div class="bg-navy-900 text-white rounded-xl p-4 shadow-inner">
+            <div class="flex justify-between items-center border-b border-white/15 pb-2.5 mb-2.5">
+              <span class="text-xs text-slate-300" data-i18n="estTuition">Estimated Monthly Tuition:</span>
+              <span id="estTuitionVal" class="text-base font-extrabold text-gold-400">₹1,450 / month</span>
+            </div>
+            <div class="flex justify-between items-center border-b border-white/15 pb-2.5 mb-2.5">
+              <span class="text-xs text-slate-300" data-i18n="estTransport">Bus Facility Status:</span>
+              <span id="estBusVal" class="text-xs font-bold text-emerald-300">Not Required (₹0)</span>
+            </div>
+            <p class="text-[11px] text-slate-300 leading-relaxed" data-i18n="siblingNote">
+              *Sibling Discount Available: 20% tuition fee waiver for the second child. Meritorious students can also apply for scholarship test.
+            </p>
+          </div>
+
+          <!-- Request Official Fee Card on WhatsApp -->
+          <button onclick="sendFeeWhatsApp()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs py-3 px-4 rounded-xl flex items-center justify-center gap-2 shadow transition">
+            <i class="fa-brands fa-whatsapp text-base"></i>
+            <span data-i18n="btnFeeWa">Get Official 2027-28 Fee Card on WhatsApp</span>
+          </button>
+        </div>
+      </div>
+
+    </main>
+
+    <!-- Divider -->
+    <div class="h-2 bg-slate-100 border-y border-slate-200"></div>
+
+    <!-- Admission Enquiry Form Section -->
+    <section id="enquirySection" class="px-4 py-6 bg-white">
+      <div class="mb-4">
+        <span class="inline-block bg-amber-100 text-amber-800 text-[11px] font-bold px-2.5 py-0.5 rounded-full mb-1" data-i18n="formBadge">
+          Fast-Track Admission Desk
+        </span>
+        <h3 class="text-lg font-extrabold text-navy-900" data-i18n="formTitle">Book Campus Visit / Request Callback</h3>
+        <p class="text-xs text-slate-600 mt-0.5" data-i18n="formSub">
+          Fill out this short form. Our Admission Counselor will call you and guide you on seats &amp; bus timings.
+        </p>
+      </div>
+
+      <!-- Enquiry Form -->
+      <form id="admissionForm" onsubmit="handleFormSubmit(event)" class="space-y-3.5">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="lblStudent">Student's Full Name *</label>
+          <input type="text" id="studentName" required placeholder="e.g., Aarav Sharma" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-navy-800 focus:ring-1 focus:ring-navy-800" />
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="lblClass">Class Applying For *</label>
+            <select id="studentClass" required class="w-full border border-slate-300 rounded-xl px-3 py-2.5 text-sm bg-white focus:outline-none focus:border-navy-800">
+              <option value="Nursery">Nursery</option>
+              <option value="LKG">LKG</option>
+              <option value="UKG">UKG</option>
+              <option value="Class 1">Class 1</option>
+              <option value="Class 2">Class 2</option>
+              <option value="Class 3">Class 3</option>
+              <option value="Class 4">Class 4</option>
+              <option value="Class 5">Class 5</option>
+              <option value="Class 6">Class 6</option>
+              <option value="Class 7">Class 7</option>
+              <option value="Class 8">Class 8</option>
+              <option value="Class 9">Class 9</option>
+              <option value="Class 11">Class 11</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="lblVillage">Village / Colony *</label>
+            <input type="text" id="villageName" required placeholder="e.g., Chola / Kakod" class="w-full border border-slate-300 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-navy-800" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="lblParent">Parent / Father's Name *</label>
+          <input type="text" id="parentName" required placeholder="e.g., Rajesh Kumar" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-navy-800" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="lblPhone">Parent Mobile / WhatsApp Number *</label>
+          <input type="tel" id="parentPhone" required pattern="[0-9]{10}" maxlength="10" placeholder="10-digit mobile number" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-navy-800" />
+        </div>
+
+        <button type="submit" class="w-full bg-navy-900 hover:bg-navy-800 text-white font-bold text-sm py-3.5 px-4 rounded-xl shadow-md flex items-center justify-center gap-2 transition active:scale-[0.99]">
+          <i class="fa-solid fa-paper-plane text-gold-400"></i>
+          <span data-i18n="btnSubmit">Submit Enquiry Now</span>
+        </button>
+      </form>
+
+      <!-- Instant Confirmation Card (Hidden until submitted) -->
+      <div id="formSuccessBox" class="hidden bg-emerald-50 border-2 border-emerald-500 rounded-2xl p-4 text-center space-y-3">
+        <div class="w-12 h-12 rounded-full bg-emerald-500 text-white flex items-center justify-center mx-auto text-xl shadow">
+          <i class="fa-solid fa-check"></i>
+        </div>
+        <h4 class="font-extrabold text-base text-emerald-950" data-i18n="succTitle">Enquiry Registered Successfully!</h4>
+        <p class="text-xs text-emerald-800 leading-relaxed" id="succSummary"></p>
+        <a id="directWaLink" href="#" target="_blank" rel="noopener noreferrer" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs py-3 px-4 rounded-xl flex items-center justify-center gap-2 shadow">
+          <i class="fa-brands fa-whatsapp text-base"></i>
+          <span data-i18n="succWaBtn">Send Instant Message on School WhatsApp</span>
+        </a>
+        <button onclick="resetEnquiryForm()" class="text-xs text-slate-600 underline font-medium" data-i18n="succReset">
+          Register another child
+        </button>
+      </div>
+    </section>
+
+    <!-- School Footer Info -->
+    <footer class="bg-slate-900 text-slate-300 px-4 py-6 text-xs space-y-2">
+      <div class="font-bold text-white text-sm" data-i18n="schoolName">Pinnacle Global School</div>
+      <p class="flex items-start gap-2">
+        <i class="fa-solid fa-location-dot text-gold-400 mt-0.5"></i>
+        <span data-i18n="footerAddr">Chola, District Bulandshahr, Uttar Pradesh • CBSE Affiliated English Medium School</span>
+      </p>
+      <p class="flex items-center gap-2">
+        <i class="fa-solid fa-clock text-gold-400"></i>
+        <span data-i18n="footerTime">Campus Visiting Hours: Mon – Sat, 8:30 AM to 3:00 PM</span>
+      </p>
+      <div class="pt-2 border-t border-slate-800 text-[11px] text-slate-400">
+        © 2027 Pinnacle Global School, Bulandshahr. All Rights Reserved.
+      </div>
+    </footer>
+
+    <!-- Sticky Bottom Mobile App Action Bar -->
+    <div class="fixed bottom-0 left-0 right-0 z-50 max-w-lg mx-auto bg-white border-t border-slate-200 px-3 py-2 shadow-[0_-4px_12px_rgba(0,0,0,0.08)]">
+      <div class="grid grid-cols-3 gap-2">
+        <!-- Call School (Update tel:+7830968000 with your actual school phone number) -->
+        <a href="tel:+7830968000" class="bg-navy-900 hover:bg-navy-800 text-white py-2.5 px-2 rounded-xl flex items-center justify-center gap-1.5 text-xs font-bold shadow-sm active:scale-95 transition">
+          <i class="fa-solid fa-phone text-gold-400"></i>
+          <span data-i18n="barCall">Call School</span>
+        </a>
+
+        <!-- WhatsApp Chat (Update 7830968000 with your actual school WhatsApp number) -->
+        <a href="https://wa.me/7830968000?text=Hello%20Pinnacle%20Global%20School,%20I%20want%20information%20about%202027-28%20admissions." target="_blank" rel="noopener noreferrer" class="bg-emerald-600 hover:bg-emerald-700 text-white py-2.5 px-2 rounded-xl flex items-center justify-center gap-1.5 text-xs font-bold shadow-sm active:scale-95 transition">
+          <i class="fa-brands fa-whatsapp text-sm"></i>
+          <span data-i18n="barWa">WhatsApp</span>
+        </a>
+
+        <!-- Google Maps Location (Update query with your exact Google Maps link) -->
+        <a href="https://www.google.com/maps/search/?api=1&query=Pinnacle+Global+School+Chola+Bulandshahr" target="_blank" rel="noopener noreferrer" class="bg-amber-500 hover:bg-amber-600 text-navy-950 py-2.5 px-2 rounded-xl flex items-center justify-center gap-1.5 text-xs font-bold shadow-sm active:scale-95 transition">
+          <i class="fa-solid fa-map-location-dot"></i>
+          <span data-i18n="barMap">Location</span>
+        </a>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- JavaScript for Bilingual Toggle, Interactive Tabs, Grade & Fee Calculators -->
+  <script>
+    // Replace this with your official School WhatsApp number (with 91 country code, no +)
+    const SCHOOL_WHATSAPP = "7830968000";
+
+    let currentLang = 'en';
+
+    // Complete Bilingual Dictionary (English & Hindi)
+    const i18n = {
+      en: {
+        pwaTip: 'Tap browser menu & "Add to Home Screen" to save as a School App!',
+        schoolName: 'Pinnacle Global School',
+        schoolSub: 'Chola, Bulandshahr • CBSE Affiliated',
+        heroBadge: 'Admissions Open: Session 2027–28',
+        heroTitle: 'World-Class CBSE English Medium Education Right Near Your Home',
+        heroDesc: 'Empowering children of Chola & surrounding villages with fluent English communication, strong moral values, and modern digital learning.',
+        badge1: 'CBSE English Medium',
+        badge2: 'Safe GPS Bus Network',
+        badge3: 'Digital Smart Classes',
+        badge4: 'Personal Care & CCTV',
+        heroCta: 'Book a Free Campus Visit / Admission Enquiry',
+        navAbout: 'Vision',
+        navCampus: 'Facilities',
+        navAcademics: 'Classes',
+        navFees: 'Fee & Bus',
+        aboutHeading: 'Why Parents Trust Pinnacle Global School',
+        aboutIntro: 'Located peacefully in Chola, Bulandshahr, we bridge the gap between rural heritage and global opportunities—ensuring your child never feels behind big-city students.',
+        pillar1Title: 'Spoken English & Confidence Building',
+        pillar1Desc: 'Special daily conversation sessions so children from Hindi-speaking homes start speaking fluent English naturally without fear.',
+        pillar2Title: 'Sanskar, Discipline & Moral Values',
+        pillar2Desc: 'Modern education rooted in Indian culture—respect for elders, morning assemblies, yoga, and disciplined habits.',
+        pillar3Title: 'Dedicated & Caring Faculty',
+        pillar3Desc: 'Qualified CBSE teachers who give personal homework attention and regular parent-teacher progress updates.',
+        msgLabel: 'Message for Parents',
+        msgAuthor: "From the Principal's Desk",
+        msgQuote: '"Every child in Chola and nearby villages deserves the same quality CBSE education as metro cities. Visit our campus once, meet our teachers, and see the difference yourself."',
+        campusHeading: 'Campus Facilities & Child Safety',
+        cctvBadge: '100% CCTV Monitored',
+        fac1Title: 'Digital Smart Classrooms',
+        fac1Desc: 'Audio-visual 3D lessons make Science, Maths, and English stories easy to understand and remember for every child.',
+        fac2Title: 'Safe GPS Buses & Female Attendants',
+        fac2Desc: 'Door-to-door pickup covering Chola, Sikandrabad road, Kakod, and 25+ nearby villages with trained drivers and caretakers.',
+        fac3Title: 'Science & Computer Labs',
+        fac3Desc: 'Modern CBSE practical labs and high-speed computer education from primary classes.',
+        fac4Title: 'Lush Green Playground',
+        fac4Desc: 'Spacious sports ground for Cricket, Football, Athletics, Kho-Kho, and safe kids\' play zone.',
+        acadHeading: 'Explore Grade-Wise Admission Details',
+        acadSub: 'Select your child\'s class below to check age eligibility, learning approach, and required documents.',
+        selectGradeLabel: 'Select Class (Nursery to Class 12):',
+        bridgeTitle: 'Switching from a Hindi Medium School?',
+        bridgeDesc: 'No need to worry! Our teachers provide extra Bridge Classes in English & Maths so students transferring from Hindi-medium schools adjust smoothly within 2 months.',
+        feeHeading: 'Instant Fee & Bus Route Estimator',
+        feeSub: 'Affordable, transparent CBSE fee structure with zero hidden charges.',
+        feeClassLabel: "1. Choose Student's Class:",
+        feeBusLabel: '2. School Bus Requirement:',
+        estTuition: 'Estimated Monthly Tuition:',
+        estTransport: 'Bus Facility Status:',
+        siblingNote: '*Sibling Discount Available: 20% tuition fee waiver for the second child. Meritorious students can also apply for scholarship test.',
+        btnFeeWa: 'Get Official 2027-28 Fee Card on WhatsApp',
+        formBadge: 'Fast-Track Admission Desk',
+        formTitle: 'Book Campus Visit / Request Callback',
+        formSub: 'Fill out this short form. Our Admission Counselor will call you and guide you on seats & bus timings.',
+        lblStudent: "Student's Full Name *",
+        lblClass: 'Class Applying For *',
+        lblVillage: 'Village / Colony *',
+        lblParent: "Parent / Father's Name *",
+        lblPhone: 'Parent Mobile / WhatsApp Number *',
+        btnSubmit: 'Submit Enquiry Now',
+        succTitle: 'Enquiry Registered Successfully!',
+        succWaBtn: 'Send Instant Message on School WhatsApp',
+        succReset: 'Register another child',
+        footerAddr: 'Chola, District Bulandshahr, Uttar Pradesh • CBSE Affiliated English Medium School',
+        footerTime: 'Campus Visiting Hours: Mon – Sat, 8:30 AM to 3:00 PM',
+        barCall: 'Call School',
+        barWa: 'WhatsApp',
+        barMap: 'Location'
+      },
+      hi: {
+        pwaTip: 'इसे मोबाइल ऐप की तरह सेव करने के लिए ब्राउज़र मेनू से "Add to Home Screen" दबाएं!',
+        schoolName: 'पिनेकल ग्लोबल स्कूल (PGS)',
+        schoolSub: 'चोला, बुलंदशहर • CBSE से संबद्ध इंग्लिश मीडियम',
+        heroBadge: 'प्रवेश प्रारंभ: सत्र 2027–28',
+        heroTitle: 'अब आपके गांव के पास ही बड़े शहरों जैसी विश्वस्तरीय CBSE इंग्लिश मीडियम शिक्षा',
+        heroDesc: 'चोला और आसपास के गांवों के बच्चों को फर्राटेदार अंग्रेजी, उत्तम संस्कार और आधुनिक डिजिटल शिक्षा से आगे बढ़ाने का संकल्प।',
+        badge1: 'CBSE इंग्लिश मीडियम',
+        badge2: 'सुरक्षित GPS स्कूल बस',
+        badge3: 'डिजिटल स्मार्ट क्लास',
+        badge4: 'CCTV सुरक्षा व व्यक्तिगत ध्यान',
+        heroCta: 'निःशुल्क कैंपस विज़िट / प्रवेश पूछताछ बुक करें',
+        navAbout: 'उद्देश्य',
+        navCampus: 'सुविधाएं',
+        navAcademics: 'कक्षाएं',
+        navFees: 'फीस व बस',
+        aboutHeading: 'अभिभावक पिनेकल ग्लोबल स्कूल पर भरोसा क्यों करते हैं?',
+        aboutIntro: 'चोला (बुलंदशहर) के शांत वातावरण में स्थित हमारा विद्यालय ग्रामीण संस्कारों और आधुनिक शिक्षा का संगम है—ताकि आपका बच्चा किसी भी क्षेत्र में पीछे न रहे।',
+        pillar1Title: 'अंग्रेजी बोलने का आत्मविश्वास (Spoken English)',
+        pillar1Desc: 'रोज़ाना विशेष अंग्रेजी बोलचाल का अभ्यास, जिससे हिंदी भाषी परिवारों के बच्चे भी बिना झिझक के अंग्रेजी बोलना सीखते हैं।',
+        pillar2Title: 'उत्तम संस्कार, अनुशासन और नैतिक मूल्य',
+        pillar2Desc: 'आधुनिक शिक्षा के साथ भारतीय संस्कृति—बड़ों का सम्मान, प्रातःकालीन प्रार्थना सभा, योग और अनुशासित दिनचर्या।',
+        pillar3Title: 'अनुभवी और समर्पित शिक्षक',
+        pillar3Desc: 'योग्य CBSE शिक्षक जो हर बच्चे के होमवर्क पर व्यक्तिगत ध्यान देते हैं और अभिभावकों को नियमित प्रगति रिपोर्ट देते हैं।',
+        msgLabel: 'अभिभावकों के लिए संदेश',
+        msgAuthor: 'प्रधानाचार्य की कलम से',
+        msgQuote: '"चोला और आसपास के गांवों के हर बच्चे को बड़े शहरों जैसी बेहतरीन CBSE शिक्षा पाने का हक है। एक बार कैंपस अवश्य पधारें, शिक्षकों से मिलें और स्वयं फर्क देखें।"',
+        campusHeading: 'कैंपस सुविधाएं और बच्चों की सुरक्षा',
+        cctvBadge: '100% CCTV निगरानी',
+        fac1Title: 'डिजिटल स्मार्ट क्लासरूम',
+        fac1Desc: '3D ऑडियो-विजुअल माध्यम से विज्ञान, गणित और अंग्रेजी की पढ़ाई, जिससे कठिन विषय भी बच्चों को आसानी से याद हो जाते हैं।',
+        fac2Title: 'सुरक्षित GPS बसें व महिला सहायिका',
+        fac2Desc: 'चोला, सिकंदराबाद रोड, काकोड़ और 25+ आसपास के गांवों से घर तक सुरक्षित पिक-अप और ड्रॉप सुविधा।',
+        fac3Title: 'साइंस और कंप्यूटर लैब',
+        fac3Desc: 'प्राथमिक कक्षाओं से ही आधुनिक कंप्यूटर शिक्षा और प्रैक्टिकल सीखने के लिए सुसज्जित CBSE प्रयोगशालाएं।',
+        fac4Title: 'विशाल हरा-भरा खेल का मैदान',
+        fac4Desc: 'क्रिकेट, फुटबॉल, एथलेटिक्स, खो-खो और छोटे बच्चों के लिए सुरक्षित खेल क्षेत्र।',
+        acadHeading: 'कक्षा-वार प्रवेश की जानकारी देखें',
+        acadSub: 'आयु सीमा, पढ़ाई का तरीका और आवश्यक दस्तावेज़ देखने के लिए नीचे कक्षा चुनें।',
+        selectGradeLabel: 'कक्षा चुनें (नर्सरी से कक्षा 12 तक):',
+        bridgeTitle: 'क्या बच्चा पहले हिंदी मीडियम स्कूल में पढ़ता था?',
+        bridgeDesc: 'चिंता न करें! हिंदी मीडियम से आने वाले बच्चों के लिए हमारे शिक्षक अंग्रेजी और गणित की विशेष ब्रिज क्लासेज चलाते हैं, जिससे बच्चा 2 महीने में आसानी से ढल जाता है।',
+        feeHeading: 'फीस और स्कूल बस रूट की जानकारी',
+        feeSub: 'किफायती और पारदर्शी CBSE फीस संरचना—कोई छिपा हुआ शुल्क नहीं।',
+        feeClassLabel: '1. छात्र की कक्षा चुनें:',
+        feeBusLabel: '2. स्कूल बस की आवश्यकता:',
+        estTuition: 'अनुमानित मासिक ट्यूशन फीस:',
+        estTransport: 'बस सुविधा की स्थिति:',
+        siblingNote: '*भाई-बहन छूट उपलब्ध: दूसरे बच्चे की ट्यूशन फीस में 20% की विशेष छूट। मेधावी छात्रों के लिए स्कॉलरशिप परीक्षा भी उपलब्ध।',
+        btnFeeWa: 'व्हाट्सएप पर आधिकारिक 2027-28 फीस कार्ड मंगाएं',
+        formBadge: 'त्वरित प्रवेश सहायता केंद्र',
+        formTitle: 'कैंपस विज़िट बुक करें / कॉल बैक मंगाएं',
+        formSub: 'यह छोटा सा फॉर्म भरें। हमारे काउंसलर आपको कॉल करके सीट और बस टाइमिंग की पूरी जानकारी देंगे।',
+        lblStudent: 'छात्र / छात्रा का पूरा नाम *',
+        lblClass: 'किस कक्षा में प्रवेश चाहिए *',
+        lblVillage: 'गांव / कॉलोनी का नाम *',
+        lblParent: 'पिता / अभिभावक का नाम *',
+        lblPhone: 'अभिभावक का मोबाइल / व्हाट्सएप नंबर *',
+        btnSubmit: 'पूछताछ जमा करें (Submit)',
+        succTitle: 'आपकी पूछताछ सफलतापूर्वक दर्ज हो गई है!',
+        succWaBtn: 'स्कूल व्हाट्सएप पर तुरंत संदेश भेजें',
+        succReset: 'दूसरे बच्चे के लिए पंजीकरण करें',
+        footerAddr: 'चोला, जिला बुलंदशहर, उत्तर प्रदेश • CBSE से संबद्ध इंग्लिश मीडियम स्कूल',
+        footerTime: 'कैंपस मिलने का समय: सोमवार – शनिवार, सुबह 8:30 से दोपहर 3:00 बजे तक',
+        barCall: 'कॉल करें',
+        barWa: 'व्हाट्सएप',
+        barMap: 'लोकेशन'
+      }
+    };
+
+    // Grade-specific data in English & Hindi
+    const gradeInfoData = {
+      pre: {
+        en: {
+          age: '3+ Years (Nursery) to 5+ Years (UKG) as of 31st March 2027',
+          focus: 'Play-way activity learning, phonics-based English speaking, number fun, motor skills, and loving care.',
+          docs: 'Birth Certificate, Aadhaar Card of Child & Parents, 4 Passport Photos.'
+        },
+        hi: {
+          age: '31 मार्च 2027 तक 3+ वर्ष (नर्सरी) से 5+ वर्ष (UKG)',
+          focus: 'खेल-खेल में सीखना, फोनिक्स के माध्यम से अंग्रेजी बोलना, चित्रकला और स्नेहपूर्ण देखभाल।',
+          docs: 'जन्म प्रमाण पत्र, बच्चे और माता-पिता का आधार कार्ड, 4 पासपोर्ट फोटो।'
+        }
+      },
+      primary: {
+        en: {
+          age: '6+ Years to 10+ Years',
+          focus: 'Strong foundation in English Reading/Writing, NCERT Maths, Environmental Studies, Computer basics & Spoken English.',
+          docs: 'Previous School Report Card, Transfer Certificate (TC), Aadhaar Card, 4 Photos.'
+        },
+        hi: {
+          age: '6+ वर्ष से 10+ वर्ष तक',
+          focus: 'अंग्रेजी पढ़ने-लिखने, NCERT गणित, पर्यावरण अध्ययन, कंप्यूटर और स्पोकन इंग्लिश की मजबूत नींव।',
+          docs: 'पिछली कक्षा की मार्कशीट, टी.सी. (TC), आधार कार्ड, 4 पासपोर्ट फोटो।'
+        }
+      },
+      middle: {
+        en: {
+          age: '11+ Years to 13+ Years',
+          focus: 'Concept-based Science & Maths, Coding & IT skills, Olympiad preparation, debates, and personality development.',
+          docs: 'Previous Class Marksheet, Original TC, Aadhaar Card, 4 Passport Photos.'
+        },
+        hi: {
+          age: '11+ वर्ष से 13+ वर्ष तक',
+          focus: 'विज्ञान और गणित की गहरी समझ, कंप्यूटर कोडिंग, ओलंपियाड तैयारी, वाद-विवाद और व्यक्तित्व विकास।',
+          docs: 'पिछली कक्षा की मार्कशीट, मूल टी.सी. (TC), आधार कार्ड, 4 पासपोर्ट फोटो।'
+        }
+      },
+      secondary: {
+        en: {
+          age: '14+ Years to 15+ Years',
+          focus: 'Focused CBSE Board Exam preparation, regular weekly tests, NCERT mastery, and career guidance.',
+          docs: 'Class 8/9 Marksheet, Original TC, Aadhaar Card, 4 Passport Photos.'
+        },
+        hi: {
+          age: '14+ वर्ष से 15+ वर्ष तक',
+          focus: 'CBSE बोर्ड परीक्षा की विशेष तैयारी, साप्ताहिक टेस्ट, NCERT पर पकड़ और करियर मार्गदर्शन।',
+          docs: 'कक्षा 8/9 की मार्कशीट, मूल टी.सी. (TC), आधार कार्ड, 4 पासपोर्ट फोटो।'
+        }
+      },
+      senior: {
+        en: {
+          age: '16+ Years to 17+ Years',
+          focus: 'Streams: Science (PCM/PCB), Commerce & Humanities. Integrated support for JEE, NEET, CUET & Board Excellence.',
+          docs: 'Class 10 Board Marksheet, Migration/TC, Character Certificate, Aadhaar Card.'
+        },
+        hi: {
+          age: '16+ वर्ष से 17+ वर्ष तक',
+          focus: 'संकाय: विज्ञान (PCM/PCB), वाणिज्य (Commerce) और कला (Arts)। बोर्ड परीक्षा के साथ JEE, NEET व CUET का मार्गदर्शन।',
+          docs: 'कक्षा 10 की बोर्ड मार्कशीट, टी.सी./माइग्रेशन, चरित्र प्रमाण पत्र, आधार कार्ड।'
+        }
+      }
+    };
+
+    // Switch Language Function
+    function setLanguage(lang) {
+      currentLang = lang;
+
+      // Update toggle button styles
+      const btnEn = document.getElementById('btnEn');
+      const btnHi = document.getElementById('btnHi');
+      if (lang === 'en') {
+        btnEn.className = 'px-2.5 py-1 rounded-full text-xs font-bold transition-all bg-gold-500 text-navy-950 shadow';
+        btnHi.className = 'px-2.5 py-1 rounded-full text-xs font-bold transition-all text-slate-300 hover:text-white';
+      } else {
+        btnHi.className = 'px-2.5 py-1 rounded-full text-xs font-bold transition-all bg-gold-500 text-navy-950 shadow';
+        btnEn.className = 'px-2.5 py-1 rounded-full text-xs font-bold transition-all text-slate-300 hover:text-white';
+      }
+
+      // Translate all elements with data-i18n attribute
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (i18n[lang] && i18n[lang][key]) {
+          el.textContent = i18n[lang][key];
+        }
+      });
+
+      // Refresh dynamic sections
+      updateGradeDetails();
+      calculateFeeEstimate();
+    }
+
+    // Switch Category Tabs
+    function switchTab(tabName) {
+      // Hide all panels
+      document.querySelectorAll('.tab-panel').forEach(panel => {
+        panel.classList.add('hidden');
+      });
+      // Reset all tab buttons
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.className = 'tab-btn py-2 px-1 rounded-lg text-[11px] sm:text-xs font-semibold text-center transition text-slate-600 hover:text-navy-900 flex flex-col items-center gap-1';
+      });
+
+      // Activate selected tab & panel
+      const activePanel = document.getElementById('panel-' + tabName);
+      const activeBtn = document.getElementById('tab-' + tabName);
+      if (activePanel) activePanel.classList.remove('hidden');
+      if (activeBtn) {
+        activeBtn.className = 'tab-btn py-2 px-1 rounded-lg text-[11px] sm:text-xs font-bold text-center transition bg-navy-900 text-white shadow-sm flex flex-col items-center gap-1';
+      }
+    }
+
+    // Update Grade Explorer Details
+    function updateGradeDetails() {
+      const selected = document.getElementById('gradeSelect').value;
+      const data = gradeInfoData[selected][currentLang];
+      const box = document.getElementById('gradeDetailsBox');
+
+      const labels = currentLang === 'en'
+        ? { age: 'Age Eligibility:', focus: 'Learning Focus:', docs: 'Documents Needed:' }
+        : { age: 'आयु योग्यता:', focus: 'पढ़ाई का मुख्य केंद्र:', docs: 'आवश्यक दस्तावेज़:' };
+
+      box.innerHTML = `
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wide text-navy-800 block">${labels.age}</span>
+          <p class="text-xs text-slate-700 font-medium mt-0.5">${data.age}</p>
+        </div>
+        <div class="border-t border-slate-100 pt-2">
+          <span class="text-[11px] font-bold uppercase tracking-wide text-navy-800 block">${labels.focus}</span>
+          <p class="text-xs text-slate-700 mt-0.5 leading-relaxed">${data.focus}</p>
+        </div>
+        <div class="border-t border-slate-100 pt-2">
+          <span class="text-[11px] font-bold uppercase tracking-wide text-navy-800 block">${labels.docs}</span>
+          <p class="text-xs text-slate-600 mt-0.5">${data.docs}</p>
+        </div>
+      `;
+    }
+
+    // Fee & Transport Estimator (Sample realistic figures; customize as needed)
+    function calculateFeeEstimate() {
+      const cls = document.getElementById('feeClassSelect').value;
+      const bus = document.getElementById('feeBusSelect').value;
+
+      const tuitionMap = {
+        pre: '₹1,450',
+        '1to5': '₹1,750',
+        '6to8': '₹2,100',
+        '9to10': '₹2,500',
+        '11to12': '₹2,950'
+      };
+
+      const busMap = {
+        en: {
+          none: 'Not Required (₹0)',
+          zone1: 'Available (~₹650 / month)',
+          zone2: 'Available (~₹950 / month)'
+        },
+        hi: {
+          none: 'आवश्यक नहीं (₹0)',
+          zone1: 'उपलब्ध (~₹650 / माह)',
+          zone2: 'उपलब्ध (~₹950 / माह)'
+        }
+      };
+
+      const suffix = currentLang === 'en' ? ' / month' : ' / माह';
+      document.getElementById('estTuitionVal').textContent = tuitionMap[cls] + suffix;
+      document.getElementById('estBusVal').textContent = busMap[currentLang][bus];
+    }
+
+    // Send Fee Card Request via WhatsApp
+    function sendFeeWhatsApp() {
+      const clsSelect = document.getElementById('feeClassSelect');
+      const clsText = clsSelect.options[clsSelect.selectedIndex].text;
+      const msg = `Hello Pinnacle Global School, please share the official 2027-28 Fee Structure & Bus Route details for *${clsText}*.`;
+      window.open(`https://wa.me/${SCHOOL_WHATSAPP}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+    }
+
+    // Handle Admission Enquiry Form Submission
+    function handleFormSubmit(e) {
+      e.preventDefault();
+      const sName = document.getElementById('studentName').value.trim();
+      const sClass = document.getElementById('studentClass').value;
+      const village = document.getElementById('villageName').value.trim();
+      const pName = document.getElementById('parentName').value.trim();
+      const phone = document.getElementById('parentPhone').value.trim();
+
+      const summaryText = currentLang === 'en'
+        ? `Thank you, ${pName}! We have noted your enquiry for ${sName} (${sClass}) from ${village}. Tap below to send this directly to our Admission Office on WhatsApp for priority response.`
+        : `धन्यवाद, ${pName}! ${village} से ${sName} (${sClass}) के प्रवेश की जानकारी दर्ज हो गई है। तुरंत प्राथमिकता के लिए नीचे दिए बटन से व्हाट्सएप पर संदेश भेजें।`;
+
+      const waMessage = `*New Admission Enquiry (2027-28)*%0A` +
+        `Student: ${encodeURIComponent(sName)}%0A` +
+        `Class: ${encodeURIComponent(sClass)}%0A` +
+        `Parent: ${encodeURIComponent(pName)}%0A` +
+        `Mobile: ${encodeURIComponent(phone)}%0A` +
+        `Village/Area: ${encodeURIComponent(village)}`;
+
+      document.getElementById('succSummary').textContent = summaryText;
+      document.getElementById('directWaLink').href = `https://wa.me/${SCHOOL_WHATSAPP}?text=${waMessage}`;
+
+      document.getElementById('admissionForm').classList.add('hidden');
+      document.getElementById('formSuccessBox').classList.remove('hidden');
+    }
+
+    function resetEnquiryForm() {
+      document.getElementById('admissionForm').reset();
+      document.getElementById('formSuccessBox').classList.add('hidden');
+      document.getElementById('admissionForm').classList.remove('hidden');
+    }
+
+    // Initialize default dynamic content on load
+    window.addEventListener('DOMContentLoaded', () => {
+      updateGradeDetails();
+      calculateFeeEstimate();
+    });
+  </script>
+</body>
+</html>
