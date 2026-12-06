@@ -6,8 +6,8 @@
   <title>Pinnacle Global School | Bulandshahr — Admissions 2027-28</title>
   <meta name="theme-color" content="#0f2042" />
   <link rel="manifest" href="manifest.json" />
-  <link rel="icon" type="image/png" href="Images/logo.png" />
-  <link rel="apple-touch-icon" href="Images/logo.png" />
+  <link rel="icon" type="image/png" href="images/logo.png" />
+  <link rel="apple-touch-icon" href="images/logo.png" />
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -65,7 +65,7 @@
     <!-- Top Install App Banner -->
     <div id="pwaInstallBanner" class="bg-amber-50 border-b border-amber-200 px-3 py-2 flex items-center justify-between gap-2 text-xs text-amber-950">
       <div class="flex items-center gap-2 min-w-0">
-        <img src="Images/logo.png" alt="Logo" class="w-6 h-6 rounded-md object-contain bg-white p-0.5 border border-amber-200 flex-shrink-0" onerror="this.style.display='none'" />
+        <img src="images/logo.png" alt="Logo" class="w-6 h-6 rounded-md object-contain bg-white p-0.5 border border-amber-200 flex-shrink-0" onerror="this.style.display='none'" />
         <span class="font-medium truncate" data-i18n="pwaTip">Save Pinnacle School App on your phone!</span>
       </div>
       <div class="flex items-center gap-1.5 flex-shrink-0">
@@ -85,7 +85,7 @@
         <!-- School Logo & Title -->
         <div class="flex items-center gap-2.5 min-w-0">
           <div class="w-11 h-11 rounded-xl bg-white p-1 flex items-center justify-center shadow-inner flex-shrink-0 overflow-hidden">
-            <img src="Images/logo.png" alt="Pinnacle Global School Logo" class="w-full h-full object-contain" onerror="this.parentElement.innerHTML='<span class=\'text-navy-950 font-extrabold text-sm\'>PGS</span>'" />
+            <img src="images/logo.png" alt="Pinnacle Global School Logo" class="w-full h-full object-contain" onerror="this.parentElement.innerHTML='<span class=\'text-navy-950 font-extrabold text-sm\'>PGS</span>'" />
           </div>
           <div class="truncate">
             <h1 class="font-bold text-base sm:text-lg leading-tight truncate" data-i18n="schoolName">
@@ -239,11 +239,11 @@
           </div>
         </div>
 
-        <!-- Principal's Message Card -->
+        <!-- Principal's Message Card (Loads images/principal.jpg if present, else falls back to images/logo.png) -->
         <div class="bg-gradient-to-br from-navy-900 to-navy-800 text-white rounded-2xl p-4 shadow-md">
           <div class="flex items-center gap-3 mb-2.5">
-            <div class="w-12 h-12 rounded-full bg-white p-1 border-2 border-gold-400 flex items-center justify-center flex-shrink-0 overflow-hidden">
-              <img src="Images/logo.png" alt="Pinnacle Global School" class="w-full h-full object-contain" />
+            <div class="w-12 h-12 rounded-full bg-white p-0.5 border-2 border-gold-400 flex items-center justify-center flex-shrink-0 overflow-hidden">
+              <img src="images/principal.jpg" alt="Principal" class="w-full h-full object-cover rounded-full" onerror="this.onerror=null; this.src='images/logo.png'; this.className='w-full h-full object-contain p-1';" />
             </div>
             <div>
               <span class="text-[10px] uppercase tracking-wider text-gold-400 font-bold" data-i18n="msgLabel">Message for Parents</span>
@@ -264,9 +264,9 @@
         </div>
 
         <div class="grid grid-cols-1 gap-3.5">
-          <!-- Card 1: Visual Teaching Methodology Posters (Upload your poster as Images/methodology-poster.jpg) -->
+          <!-- Card 1: Visual Teaching Methodology Posters (images/methodology-poster.jpg) -->
           <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm">
-            <img src="Images/methodology-poster.jpg" alt="Teaching Methodology - Vocabulary, Common Words & GK Posters" class="w-full max-h-56 object-cover bg-slate-100" onerror="this.src='https://placehold.co/600x280/162d59/fbbf24?text=Upload+Poster+as+Images/methodology-poster.jpg'" />
+            <img src="images/methodology-poster.jpg" alt="Teaching Methodology - Vocabulary, Common Words & GK Posters" class="w-full max-h-56 object-cover bg-slate-100" onerror="this.src='https://placehold.co/600x280/162d59/fbbf24?text=Upload+Poster+as+images/methodology-poster.jpg'" />
             <div class="p-3.5">
               <div class="flex items-center gap-2 mb-1">
                 <i class="fa-solid fa-layer-group text-navy-800"></i>
@@ -405,9 +405,9 @@
 
           <!-- Official Notes -->
           <div class="bg-white border border-slate-200 rounded-xl p-3 text-[11px] text-slate-600 space-y-1">
-            <p data-i18n="noteTransport">* <strong>Transport Fees Extra</strong> (as per village distance/route).</p>
-            <p data-i18n="noteCbse">* <strong>CBSE Board Fees</strong> for Classes 9th, 10th, 11th &amp; 12th Extra (as announced by CBSE).</p>
-            <p data-i18n="noteBooks">* <strong>Free Books &amp; School Bag</strong> for Nursery admissions.</p>
+            <p data-i18n="noteTransport">* Transport Fees Extra (as per village distance/route).</p>
+            <p data-i18n="noteCbse">* CBSE Board Fees for Classes 9th, 10th, 11th &amp; 12th Extra (as announced by CBSE).</p>
+            <p data-i18n="noteBooks">* Free Books &amp; School Bag for Nursery admissions.</p>
           </div>
 
           <!-- Request Official Fee Card on WhatsApp -->
@@ -504,7 +504,7 @@
     <!-- School Footer Info -->
     <footer class="bg-slate-900 text-slate-300 px-4 py-6 text-xs space-y-2">
       <div class="flex items-center gap-2.5">
-        <img src="Images/logo.png" alt="Logo" class="w-8 h-8 rounded-lg bg-white p-0.5 object-contain" onerror="this.style.display='none'" />
+        <img src="images/logo.png" alt="Logo" class="w-8 h-8 rounded-lg bg-white p-0.5 object-contain" onerror="this.style.display='none'" />
         <div>
           <div class="font-bold text-white text-sm" data-i18n="schoolName">Pinnacle Global School</div>
           <div class="text-[11px] text-gold-400" data-i18n="footerAff">Affiliated to CBSE, New Delhi (Affiliation No.: 2133051)</div>
@@ -558,7 +558,7 @@
     const SCHOOL_WHATSAPP = "7830968000";
 
     // Paste your Google Apps Script Web App URL below to save enquiries automatically in Google Sheets
-    const GOOGLE_SHEET_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbzUR6P8B5fe6oAuWGv-HVnWl2WCzbMiyMyxKECAxCaQt13gTcleEa19p1H5uS27g2uS-g/exec";
+    const GOOGLE_SHEET_WEBHOOK_URL = "PASTE_YOUR_GOOGLE_SCRIPT_WEB_APP_URL_HERE";
 
     let currentLang = 'en';
     let deferredPrompt = null;
