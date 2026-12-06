@@ -1,0 +1,24 @@
+{
+  "name": "Pinnacle Global School",
+  "short_name": "Pinnacle School",
+  "description": "Pinnacle Global School, Bulandshahr — CBSE Affiliated (2133051) Admission & Parent Showcase Portal 2027-28",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0f2042",
+  "theme_color": "#0f2042",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "Images/logo.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "Images/logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
