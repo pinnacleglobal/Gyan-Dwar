@@ -1,7 +1,7 @@
 {
-  "name": "Pinnacle Global School",
-  "short_name": "Pinnacle School",
-  "description": "Pinnacle Global School, Bulandshahr — CBSE Affiliated (2133051) Admission & Parent Showcase Portal 2027-28",
+  "name": "Gyan-Dwar — Pinnacle Global School",
+  "short_name": "Gyan-Dwar",
+  "description": "Gyan-Dwar: Pinnacle Global School, Bulandshahr — CBSE Affiliated (2133051) Admission & Parent Showcase Portal 2027-28",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#ffffff",
