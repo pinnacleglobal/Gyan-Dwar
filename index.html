@@ -3,8 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pinnacle Global School | Bulandshahr — Admissions 2027-28</title>
+  <title>Gyan-Dwar | Pinnacle Global School, Bulandshahr — Admissions 2027-28</title>
   <meta name="theme-color" content="#0f2042" />
+  <meta name="apple-mobile-web-app-title" content="Gyan-Dwar" />
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/png" href="images/logo.png" />
   <link rel="apple-touch-icon" href="images/logo.png" />
@@ -66,7 +67,7 @@
     <div id="pwaInstallBanner" class="bg-amber-50 border-b border-amber-200 px-3 py-2 flex items-center justify-between gap-2 text-xs text-amber-950">
       <div class="flex items-center gap-2 min-w-0">
         <img src="images/logo.png" alt="Logo" class="w-6 h-6 rounded-md object-contain bg-white p-0.5 border border-amber-200 flex-shrink-0" onerror="this.style.display='none'" />
-        <span class="font-medium truncate" data-i18n="pwaTip">Save Pinnacle School App on your phone!</span>
+        <span class="font-medium truncate" data-i18n="pwaTip">Install Gyan-Dwar App on your phone!</span>
       </div>
       <div class="flex items-center gap-1.5 flex-shrink-0">
         <button id="installAppBtn" onclick="triggerInstallApp()" class="bg-navy-900 hover:bg-navy-800 text-gold-400 font-bold px-3 py-1.5 rounded-lg text-[11px] flex items-center gap-1.5 shadow-sm active:scale-95 transition">
@@ -88,9 +89,14 @@
             <img src="images/logo.png" alt="Pinnacle Global School Logo" class="w-full h-full object-contain" onerror="this.parentElement.innerHTML='<span class=\'text-navy-950 font-extrabold text-sm\'>PGS</span>'" />
           </div>
           <div class="truncate">
-            <h1 class="font-bold text-base sm:text-lg leading-tight truncate" data-i18n="schoolName">
-              Pinnacle Global School
-            </h1>
+            <div class="flex items-center gap-1.5">
+              <h1 class="font-bold text-base sm:text-lg leading-tight truncate" data-i18n="schoolName">
+                Pinnacle Global School
+              </h1>
+              <span class="bg-gold-500 text-navy-950 text-[10px] font-extrabold px-1.5 py-0.5 rounded flex-shrink-0" data-i18n="appTag">
+                Gyan-Dwar
+              </span>
+            </div>
             <p class="text-[11px] text-amber-300 font-medium flex items-center gap-1 truncate">
               <i class="fa-solid fa-award text-[10px]"></i>
               <span data-i18n="schoolSub">CBSE Affiliated (No. 2133051) • Bulandshahr</span>
@@ -115,7 +121,7 @@
       <!-- Admission Session Badge -->
       <div class="inline-flex items-center gap-1.5 bg-white/10 backdrop-blur-sm border border-white/20 px-3 py-1 rounded-full text-xs font-semibold text-amber-300 mb-3">
         <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-        <span data-i18n="heroBadge">Admissions Open: Session 2027–28</span>
+        <span data-i18n="heroBadge">Gyan-Dwar Portal • Admissions Open: Session 2027–28</span>
       </div>
 
       <!-- Main Headline -->
@@ -239,7 +245,7 @@
           </div>
         </div>
 
-        <!-- Principal's Message Card (Loads images/principal.jpg if present, else falls back to images/logo.png) -->
+        <!-- Principal's Message Card -->
         <div class="bg-gradient-to-br from-navy-900 to-navy-800 text-white rounded-2xl p-4 shadow-md">
           <div class="flex items-center gap-3 mb-2.5">
             <div class="w-12 h-12 rounded-full bg-white p-0.5 border-2 border-gold-400 flex items-center justify-center flex-shrink-0 overflow-hidden">
@@ -264,7 +270,7 @@
         </div>
 
         <div class="grid grid-cols-1 gap-3.5">
-          <!-- Card 1: Visual Teaching Methodology Posters (images/methodology-poster.jpg) -->
+          <!-- Card 1: Visual Teaching Methodology Posters -->
           <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm">
             <img src="images/methodology-poster.jpg" alt="Teaching Methodology - Vocabulary, Common Words & GK Posters" class="w-full max-h-56 object-cover bg-slate-100" onerror="this.src='https://placehold.co/600x280/162d59/fbbf24?text=Upload+Poster+as+images/methodology-poster.jpg'" />
             <div class="p-3.5">
@@ -523,7 +529,7 @@
         <span data-i18n="footerTime">Campus Visiting Hours: Mon – Sat, 8:30 AM to 3:00 PM</span>
       </p>
       <div class="pt-2 border-t border-slate-800 text-[11px] text-slate-400">
-        © 2027 Pinnacle Global School, Bulandshahr. All Rights Reserved.
+        © 2027 Gyan-Dwar • Pinnacle Global School, Bulandshahr. All Rights Reserved.
       </div>
     </footer>
 
@@ -558,7 +564,7 @@
     const SCHOOL_WHATSAPP = "7830968000";
 
     // Paste your Google Apps Script Web App URL below to save enquiries automatically in Google Sheets
-    const GOOGLE_SHEET_WEBHOOK_URL = "PASTE_YOUR_GOOGLE_SCRIPT_WEB_APP_URL_HERE";
+    const GOOGLE_SHEET_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbzUR6P8B5fe6oAuWGv-HVnWl2WCzbMiyMyxKECAxCaQt13gTcleEa19p1H5uS27g2uS-g/exec";
 
     let currentLang = 'en';
     let deferredPrompt = null;
@@ -585,8 +591,8 @@
         deferredPrompt = null;
       } else {
         const msg = currentLang === 'en'
-          ? 'To install Pinnacle Global School App:\n\n• On Android (Chrome): Tap the 3 dots (⋮) at the top-right and select "Install app" or "Add to Home screen".\n• On iPhone (Safari): Tap the Share icon and select "Add to Home Screen".'
-          : 'पिनेकल ग्लोबल स्कूल ऐप इंस्टॉल करने के लिए:\n\n• Android (Chrome) पर: ऊपर दाईं ओर 3 डॉट्स (⋮) दबाएं और "Install app" या "Add to Home screen" चुनें।\n• iPhone (Safari) पर: नीचे Share बटन दबाएं और "Add to Home Screen" चुनें।';
+          ? 'To install Gyan-Dwar (Pinnacle Global School App):\n\n• On Android (Chrome): Tap the 3 dots (⋮) at the top-right and select "Install app" or "Add to Home screen".\n• On iPhone (Safari): Tap the Share icon and select "Add to Home Screen".'
+          : 'ज्ञान-द्वार (पिनेकल ग्लोबल स्कूल ऐप) इंस्टॉल करने के लिए:\n\n• Android (Chrome) पर: ऊपर दाईं ओर 3 डॉट्स (⋮) दबाएं और "Install app" या "Add to Home screen" चुनें।\n• iPhone (Safari) पर: नीचे Share बटन दबाएं और "Add to Home Screen" चुनें।';
         alert(msg);
       }
     }
@@ -594,11 +600,12 @@
     // Complete Synchronized Bilingual Dictionary (English & Hindi)
     const i18n = {
       en: {
-        pwaTip: 'Save Pinnacle School App on your phone!',
+        pwaTip: 'Install Gyan-Dwar App on your phone!',
         btnInstall: 'Install App',
         schoolName: 'Pinnacle Global School',
+        appTag: 'Gyan-Dwar',
         schoolSub: 'CBSE Affiliated (No. 2133051) • Bulandshahr',
-        heroBadge: 'Admissions Open: Session 2027–28',
+        heroBadge: 'Gyan-Dwar Portal • Admissions Open: Session 2027–28',
         heroTitle: 'World-Class CBSE English Medium Education Right Near Your Home',
         heroDesc: 'Empowering children with fluent English communication, strong moral values, and modern visual learning.',
         badge1: 'CBSE English Medium',
@@ -671,11 +678,12 @@
         barMap: 'Location'
       },
       hi: {
-        pwaTip: 'पिनेकल स्कूल ऐप अपने मोबाइल में सेव करें!',
+        pwaTip: 'ज्ञान-द्वार ऐप अपने मोबाइल में इंस्टॉल करें!',
         btnInstall: 'ऐप इंस्टॉल करें',
         schoolName: 'पिनेकल ग्लोबल स्कूल',
+        appTag: 'ज्ञान-द्वार',
         schoolSub: 'CBSE से संबद्ध (संबंधता सं.: 2133051) • बुलंदशहर',
-        heroBadge: 'प्रवेश प्रारंभ: सत्र 2027–28',
+        heroBadge: 'ज्ञान-द्वार पोर्टल • प्रवेश प्रारंभ: सत्र 2027–28',
         heroTitle: 'अब आपके घर के पास ही बड़े शहरों जैसी विश्वस्तरीय CBSE इंग्लिश मीडियम शिक्षा',
         heroDesc: 'आपके बच्चों को फर्राटेदार अंग्रेजी बोलचाल, उत्तम संस्कार और आधुनिक विजुअल लर्निंग से आगे बढ़ाने का संकल्प।',
         badge1: 'CBSE इंग्लिश मीडियम',
