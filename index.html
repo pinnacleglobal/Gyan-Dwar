@@ -60,6 +60,17 @@
 </head>
 <body class="text-slate-800 antialiased pb-24">
 
+  <!-- Fullscreen Poster Lightbox Modal (Lets parents zoom & read posters clearly) -->
+  <div id="posterModal" onclick="closePosterModal()" class="hidden fixed inset-0 z-50 bg-black/90 flex flex-col items-center justify-center p-3">
+    <div class="w-full max-w-lg flex justify-between items-center text-white mb-2 px-1">
+      <span id="modalCaption" class="text-xs font-bold text-gold-400"></span>
+      <button onclick="closePosterModal()" class="bg-white/20 hover:bg-white/30 text-white w-8 h-8 rounded-full flex items-center justify-center">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+    <img id="modalImg" src="" alt="Poster Preview" class="max-h-[82vh] max-w-full rounded-xl shadow-2xl object-contain bg-white" onclick="event.stopPropagation()" />
+  </div>
+
   <!-- Mobile App Centered Container -->
   <div class="max-w-lg mx-auto bg-white min-h-screen shadow-xl relative overflow-x-hidden">
 
@@ -80,7 +91,7 @@
       </div>
     </div>
 
-   <!-- Sticky Top App Header -->
+    <!-- Sticky Top App Header -->
     <header class="sticky top-0 z-40 bg-navy-900 text-white px-3.5 py-2.5 shadow-md">
       <div class="flex items-center justify-between gap-2">
         <!-- School Logo & Title -->
@@ -151,9 +162,9 @@
         </div>
         <div class="bg-white/10 border border-white/15 rounded-xl p-2.5 flex items-center gap-2.5">
           <div class="w-8 h-8 rounded-lg bg-rose-500/20 text-rose-300 flex items-center justify-center flex-shrink-0">
-            <i class="fa-solid fa-user-shield"></i>
+            <i class="fa-solid fa-mobile-screen-button"></i>
           </div>
-          <span class="text-xs font-semibold leading-tight" data-i18n="badge4">Personal Care &amp; CCTV</span>
+          <span class="text-xs font-semibold leading-tight" data-i18n="badge4">GyanSetu Parent App</span>
         </div>
       </div>
 
@@ -172,8 +183,8 @@
           <span data-i18n="navAbout">Vision</span>
         </button>
         <button onclick="switchTab('campus')" id="tab-campus" class="tab-btn py-2 px-1 rounded-lg text-[11px] sm:text-xs font-semibold text-center transition text-slate-600 hover:text-navy-900 flex flex-col items-center gap-1">
-          <i class="fa-solid fa-shield-halved text-xs"></i>
-          <span data-i18n="navCampus">Facilities</span>
+          <i class="fa-solid fa-images text-xs"></i>
+          <span data-i18n="navCampus">Teaching</span>
         </button>
         <button onclick="switchTab('academics')" id="tab-academics" class="tab-btn py-2 px-1 rounded-lg text-[11px] sm:text-xs font-semibold text-center transition text-slate-600 hover:text-navy-900 flex flex-col items-center gap-1">
           <i class="fa-solid fa-book-open text-xs"></i>
@@ -189,7 +200,7 @@
     <!-- Dynamic Tab Content Container -->
     <main class="px-4 pt-5 pb-4">
 
-      <!-- TAB 1: ABOUT & VISION -->
+      <!-- TAB 1: ABOUT, VISION & GYANSETU APP -->
       <div id="panel-about" class="tab-panel tab-animate space-y-4">
         <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4">
           <div class="flex items-center gap-2 text-navy-900 font-bold text-base mb-2">
@@ -242,6 +253,60 @@
           </div>
         </div>
 
+        <!-- GyanSetu Student & Parent Portal Showcase Card -->
+        <div class="bg-gradient-to-br from-sky-900 via-navy-900 to-navy-950 text-white rounded-2xl p-4 shadow-md border border-sky-700/40 space-y-3">
+          <div class="flex items-start justify-between gap-2">
+            <div class="flex items-center gap-2.5">
+              <div class="w-10 h-10 rounded-xl bg-sky-500/20 border border-sky-400/30 text-sky-300 flex items-center justify-center text-lg flex-shrink-0">
+                <i class="fa-solid fa-mobile-screen-button"></i>
+              </div>
+              <div>
+                <span class="text-[10px] uppercase tracking-wider text-gold-400 font-bold block" data-i18n="gsBadge">Digital Parent App</span>
+                <h4 class="font-bold text-base text-white" data-i18n="gsTitle">GyanSetu Student Portal</h4>
+              </div>
+            </div>
+            <span class="bg-emerald-500/20 border border-emerald-400/30 text-emerald-300 text-[10px] font-bold px-2 py-0.5 rounded-full">
+              24×7 Live
+            </span>
+          </div>
+
+          <p class="text-xs text-slate-200 leading-relaxed" data-i18n="gsDesc">
+            After admission, every parent receives a personal Login ID &amp; Password for the GyanSetu App—keeping your child's daily progress right in your pocket:
+          </p>
+
+          <div class="grid grid-cols-2 gap-2 text-[11px]">
+            <div class="bg-white/10 rounded-lg px-2.5 py-2 flex items-center gap-2">
+              <i class="fa-solid fa-user-check text-emerald-400"></i>
+              <span data-i18n="gsFeat1">Daily Attendance Alerts</span>
+            </div>
+            <div class="bg-white/10 rounded-lg px-2.5 py-2 flex items-center gap-2">
+              <i class="fa-solid fa-book text-amber-300"></i>
+              <span data-i18n="gsFeat2">Homework &amp; Notices</span>
+            </div>
+            <div class="bg-white/10 rounded-lg px-2.5 py-2 flex items-center gap-2">
+              <i class="fa-solid fa-file-lines text-sky-300"></i>
+              <span data-i18n="gsFeat3">Digital Report Cards</span>
+            </div>
+            <div class="bg-white/10 rounded-lg px-2.5 py-2 flex items-center gap-2">
+              <i class="fa-solid fa-receipt text-rose-300"></i>
+              <span data-i18n="gsFeat4">Online Fee Receipts</span>
+            </div>
+          </div>
+
+          <div class="pt-1 flex flex-col gap-2">
+            <!-- Request Live Demo on WhatsApp for Prospective Parents -->
+            <a href="https://wa.me/7830968000?text=Hello%20Pinnacle%20Global%20School,%20please%20show%20us%20a%20live%20demo%20of%20the%20GyanSetu%20Student%20Portal." target="_blank" rel="noopener noreferrer" class="w-full bg-gold-500 hover:bg-gold-600 text-navy-950 font-bold text-xs py-2.5 px-3 rounded-xl flex items-center justify-center gap-2 shadow transition">
+              <i class="fa-brands fa-whatsapp text-sm"></i>
+              <span data-i18n="gsDemoBtn">Request GyanSetu App Demo (New Parents)</span>
+            </a>
+            <!-- Existing Student Login Link -->
+            <a href="https://pinnacleglobal.github.io/student-portal-2026-27/" target="_blank" rel="noopener noreferrer" class="w-full bg-white/10 hover:bg-white/20 text-slate-200 font-semibold text-[11px] py-2 px-3 rounded-xl flex items-center justify-center gap-1.5 border border-white/15 transition">
+              <i class="fa-solid fa-right-to-bracket text-gold-400"></i>
+              <span data-i18n="gsLoginBtn">Already a Student? Open GyanSetu Login</span>
+            </a>
+          </div>
+        </div>
+
         <!-- Principal's Message Card -->
         <div class="bg-gradient-to-br from-navy-900 to-navy-800 text-white rounded-2xl p-4 shadow-md">
           <div class="flex items-center gap-3 mb-2.5">
@@ -259,64 +324,120 @@
         </div>
       </div>
 
-      <!-- TAB 2: CAMPUS & TEACHING METHODOLOGY -->
+      <!-- TAB 2: VISUAL TEACHING METHODOLOGY & FACILITIES -->
       <div id="panel-campus" class="tab-panel hidden tab-animate space-y-4">
         <div class="flex items-center justify-between">
-          <h3 class="font-bold text-base text-navy-900" data-i18n="campusHeading">Facilities &amp; Teaching Methodology</h3>
+          <h3 class="font-bold text-base text-navy-900" data-i18n="campusHeading">Visual Teaching &amp; Facilities</h3>
           <span class="text-[11px] bg-emerald-100 text-emerald-800 font-semibold px-2.5 py-0.5 rounded-full" data-i18n="cctvBadge">100% CCTV Monitored</span>
         </div>
 
-        <div class="grid grid-cols-1 gap-3.5">
-          <!-- Card 1: Visual Teaching Methodology Posters -->
-          <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm">
-            <img src="images/methodology-poster.jpg" alt="Teaching Methodology - Vocabulary, Common Words & GK Posters" class="w-full max-h-56 object-cover bg-slate-100" onerror="this.src='https://placehold.co/600x280/162d59/fbbf24?text=Upload+Poster+as+images/methodology-poster.jpg'" />
-            <div class="p-3.5">
-              <div class="flex items-center gap-2 mb-1">
-                <i class="fa-solid fa-layer-group text-navy-800"></i>
-                <h4 class="font-bold text-sm text-navy-900" data-i18n="fac1Title">Visual Teaching Methodology (Vocab, GK &amp; Common Words)</h4>
+        <!-- Interactive Visual Teaching Poster Showcase (4 Posters) -->
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 space-y-3">
+          <div>
+            <div class="flex items-center gap-2 text-navy-900 font-bold text-sm">
+              <i class="fa-solid fa-wand-magic-sparkles text-gold-600"></i>
+              <h4 data-i18n="methTitle">How We Teach English &amp; Math Easily</h4>
+            </div>
+            <p class="text-xs text-slate-600 mt-1 leading-relaxed" data-i18n="methDesc">
+              We connect everyday village &amp; home objects to English words using colorful visual charts across classrooms. Tap any poster below to zoom in and see how your child learns:
+            </p>
+          </div>
+
+          <!-- 2x2 Interactive Poster Grid -->
+          <div class="grid grid-cols-2 gap-2.5">
+            <!-- Poster 1: Rural Household Words -->
+            <div onclick="openPosterModal('images/poster-rural-words.jpg', i18n[currentLang].p1Cap)" class="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-sm cursor-pointer active:scale-[0.98] transition group">
+              <div class="relative h-40 bg-slate-100 overflow-hidden">
+                <img src="images/poster-rural-words.jpg" alt="Common Rural Household Vocabulary" class="w-full h-full object-cover object-top" />
+                <span class="absolute bottom-1.5 right-1.5 bg-navy-900/85 text-white text-[10px] px-2 py-0.5 rounded-full flex items-center gap-1">
+                  <i class="fa-solid fa-magnifying-glass-plus text-gold-400"></i> Zoom
+                </span>
               </div>
-              <p class="text-xs text-slate-600 leading-relaxed" data-i18n="fac1Desc">
-                Our classrooms and corridors feature curated educational posters of daily English vocabulary, common spoken words, General Knowledge (GK), and core concepts so children learn effortlessly every time they look around.
+              <div class="p-2">
+                <h5 class="font-bold text-[11px] text-navy-900 leading-tight" data-i18n="p1Cap">Rural Home Words (चारपाई, मटका, चूल्हा)</h5>
+                <p class="text-[10px] text-slate-500 mt-0.5" data-i18n="p1Sub">Hindi to English Picture Chart</p>
+              </div>
+            </div>
+
+            <!-- Poster 2: Utensils Names -->
+            <div onclick="openPosterModal('images/poster-utensils.png', i18n[currentLang].p2Cap)" class="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-sm cursor-pointer active:scale-[0.98] transition group">
+              <div class="relative h-40 bg-slate-100 overflow-hidden">
+                <img src="images/poster-utensils.png" alt="Utensils Names" class="w-full h-full object-cover object-top" />
+                <span class="absolute bottom-1.5 right-1.5 bg-navy-900/85 text-white text-[10px] px-2 py-0.5 rounded-full flex items-center gap-1">
+                  <i class="fa-solid fa-magnifying-glass-plus text-gold-400"></i> Zoom
+                </span>
+              </div>
+              <div class="p-2">
+                <h5 class="font-bold text-[11px] text-navy-900 leading-tight" data-i18n="p2Cap">36 Kitchen Utensils (बर्तनों के नाम)</h5>
+                <p class="text-[10px] text-slate-500 mt-0.5" data-i18n="p2Sub">Real-Life Object Vocabulary</p>
+              </div>
+            </div>
+
+            <!-- Poster 3: Daily English Sentences -->
+            <div onclick="openPosterModal('images/poster-daily-english.png', i18n[currentLang].p3Cap)" class="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-sm cursor-pointer active:scale-[0.98] transition group">
+              <div class="relative h-40 bg-slate-100 overflow-hidden">
+                <img src="images/poster-daily-english.png" alt="Essential Hindi-English Day-to-Day Sentences" class="w-full h-full object-cover object-top" />
+                <span class="absolute bottom-1.5 right-1.5 bg-navy-900/85 text-white text-[10px] px-2 py-0.5 rounded-full flex items-center gap-1">
+                  <i class="fa-solid fa-magnifying-glass-plus text-gold-400"></i> Zoom
+                </span>
+              </div>
+              <div class="p-2">
+                <h5 class="font-bold text-[11px] text-navy-900 leading-tight" data-i18n="p3Cap">Daily Spoken English Sentences</h5>
+                <p class="text-[10px] text-slate-500 mt-0.5" data-i18n="p3Sub">Everyday Conversation Practice</p>
+              </div>
+            </div>
+
+            <!-- Poster 4: Visual Math Table -->
+            <div onclick="openPosterModal('images/poster-table-17.png', i18n[currentLang].p4Cap)" class="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-sm cursor-pointer active:scale-[0.98] transition group">
+              <div class="relative h-40 bg-slate-100 overflow-hidden">
+                <img src="images/poster-table-17.png" alt="Visual Math Tables" class="w-full h-full object-cover object-top" />
+                <span class="absolute bottom-1.5 right-1.5 bg-navy-900/85 text-white text-[10px] px-2 py-0.5 rounded-full flex items-center gap-1">
+                  <i class="fa-solid fa-magnifying-glass-plus text-gold-400"></i> Zoom
+                </span>
+              </div>
+              <div class="p-2">
+                <h5 class="font-bold text-[11px] text-navy-900 leading-tight" data-i18n="p4Cap">Fun &amp; Visual Math Tables</h5>
+                <p class="text-[10px] text-slate-500 mt-0.5" data-i18n="p4Sub">Easy Step-by-Step Memorization</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Safe Door-to-Door Transport (Buses & Cabs) -->
+        <div class="bg-white border border-slate-200 rounded-2xl p-3.5 shadow-sm">
+          <div class="flex items-start gap-3">
+            <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center flex-shrink-0 text-base">
+              <i class="fa-solid fa-route"></i>
+            </div>
+            <div>
+              <h4 class="font-bold text-sm text-navy-900 mb-1" data-i18n="fac2Title">Safe School Transport &amp; Female Attendants</h4>
+              <p class="text-xs text-slate-600 leading-relaxed" data-i18n="fac2Desc">
+                Reliable door-to-door transport facility (buses and cabs) covering Chola and 28+ surrounding villages with trained drivers and caring female attendants.
               </p>
             </div>
           </div>
+        </div>
 
-          <!-- Card 2: Safe Door-to-Door Transport (Buses & Cabs) -->
-          <div class="bg-white border border-slate-200 rounded-2xl p-3.5 shadow-sm">
-            <div class="flex items-start gap-3">
-              <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center flex-shrink-0 text-base">
-                <i class="fa-solid fa-route"></i>
-              </div>
-              <div>
-                <h4 class="font-bold text-sm text-navy-900 mb-1" data-i18n="fac2Title">Safe School Transport &amp; Female Attendants</h4>
-                <p class="text-xs text-slate-600 leading-relaxed" data-i18n="fac2Desc">
-                  Reliable door-to-door transport facility (buses and cabs) covering Chola and 28+ surrounding villages with trained drivers and caring female attendants.
-                </p>
-              </div>
+        <!-- Labs & Playground -->
+        <div class="grid grid-cols-2 gap-3">
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5">
+            <div class="w-9 h-9 rounded-xl bg-indigo-100 text-indigo-700 flex items-center justify-center mb-2">
+              <i class="fa-solid fa-flask-vial"></i>
             </div>
+            <h4 class="font-bold text-xs text-navy-900 mb-1" data-i18n="fac3Title">Science &amp; Computer Labs</h4>
+            <p class="text-[11px] text-slate-600 leading-snug" data-i18n="fac3Desc">
+              Modern CBSE practical labs and computer education from primary classes.
+            </p>
           </div>
 
-          <!-- Card 3: Labs & Playground -->
-          <div class="grid grid-cols-2 gap-3">
-            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5">
-              <div class="w-9 h-9 rounded-xl bg-indigo-100 text-indigo-700 flex items-center justify-center mb-2">
-                <i class="fa-solid fa-flask-vial"></i>
-              </div>
-              <h4 class="font-bold text-xs text-navy-900 mb-1" data-i18n="fac3Title">Science &amp; Computer Labs</h4>
-              <p class="text-[11px] text-slate-600 leading-snug" data-i18n="fac3Desc">
-                Modern CBSE practical labs and computer education from primary classes.
-              </p>
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5">
+            <div class="w-9 h-9 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center mb-2">
+              <i class="fa-solid fa-futbol"></i>
             </div>
-
-            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5">
-              <div class="w-9 h-9 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center mb-2">
-                <i class="fa-solid fa-futbol"></i>
-              </div>
-              <h4 class="font-bold text-xs text-navy-900 mb-1" data-i18n="fac4Title">Lush Green Playground</h4>
-              <p class="text-[11px] text-slate-600 leading-snug" data-i18n="fac4Desc">
-                Spacious sports ground for Cricket, Football, Athletics, Kho-Kho, and kids' play zone.
-              </p>
-            </div>
+            <h4 class="font-bold text-xs text-navy-900 mb-1" data-i18n="fac4Title">Lush Green Playground</h4>
+            <p class="text-[11px] text-slate-600 leading-snug" data-i18n="fac4Desc">
+              Spacious sports ground for Cricket, Football, Athletics, Kho-Kho, and kids' play zone.
+            </p>
           </div>
         </div>
       </div>
@@ -557,16 +678,12 @@
 
   <!-- JavaScript -->
   <script>
-    // Exact School WhatsApp Number (no extra digits before 7 or after 0)
     const SCHOOL_WHATSAPP = "7830968000";
-
-    // Paste your Google Apps Script Web App URL below to save enquiries automatically in Google Sheets
     const GOOGLE_SHEET_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbzUR6P8B5fe6oAuWGv-HVnWl2WCzbMiyMyxKECAxCaQt13gTcleEa19p1H5uS27g2uS-g/exec";
 
     let currentLang = 'en';
     let deferredPrompt = null;
 
-    // Register Service Worker & Capture Install Prompt for "Install App" button
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
         navigator.serviceWorker.register('sw.js').catch(() => {});
@@ -594,6 +711,18 @@
       }
     }
 
+    // Lightbox Zoom Functions for Teaching Posters
+    function openPosterModal(imgSrc, captionText) {
+      document.getElementById('modalImg').src = imgSrc;
+      document.getElementById('modalCaption').textContent = captionText;
+      document.getElementById('posterModal').classList.remove('hidden');
+    }
+
+    function closePosterModal() {
+      document.getElementById('posterModal').classList.add('hidden');
+      document.getElementById('modalImg').src = '';
+    }
+
     // Complete Synchronized Bilingual Dictionary (English & Hindi)
     const i18n = {
       en: {
@@ -608,10 +737,10 @@
         badge1: 'CBSE English Medium',
         badge2: 'Transport Available',
         badge3: 'Visual Learning Walls',
-        badge4: 'Personal Care & CCTV',
+        badge4: 'GyanSetu Parent App',
         heroCta: 'Book a Free Campus Visit / Admission Enquiry',
         navAbout: 'Vision',
-        navCampus: 'Facilities',
+        navCampus: 'Teaching',
         navAcademics: 'Classes',
         navFees: 'Fee & Info',
         aboutHeading: 'Why Parents Trust Pinnacle Global School',
@@ -622,13 +751,30 @@
         pillar2Desc: 'Modern education rooted in Indian culture—respect for elders, morning assemblies, yoga, and disciplined habits.',
         pillar3Title: 'Dedicated & Caring Faculty',
         pillar3Desc: 'Qualified CBSE teachers who give personal homework attention and regular parent-teacher progress updates.',
+        gsBadge: 'Digital Parent App',
+        gsTitle: 'GyanSetu Student Portal',
+        gsDesc: 'After admission, every parent receives a personal Login ID & Password for the GyanSetu App—keeping your child\'s daily progress right in your pocket:',
+        gsFeat1: 'Daily Attendance Alerts',
+        gsFeat2: 'Homework & Notices',
+        gsFeat3: 'Digital Report Cards',
+        gsFeat4: 'Online Fee Receipts',
+        gsDemoBtn: 'Request GyanSetu App Demo (New Parents)',
+        gsLoginBtn: 'Already a Student? Open GyanSetu Login',
         msgLabel: 'Message for Parents',
         msgAuthor: "From the Principal's Desk",
         msgQuote: '"Every child deserves the same quality CBSE education as metro cities. Visit our campus once, meet our teachers, and see the difference yourself."',
-        campusHeading: 'Facilities & Teaching Methodology',
+        campusHeading: 'Visual Teaching & Facilities',
         cctvBadge: '100% CCTV Monitored',
-        fac1Title: 'Visual Teaching Methodology (Vocab, GK & Common Words)',
-        fac1Desc: 'Our classrooms and corridors feature curated educational posters of daily English vocabulary, common spoken words, General Knowledge (GK), and core concepts so children learn effortlessly every time they look around.',
+        methTitle: 'How We Teach English & Math Easily',
+        methDesc: 'We connect everyday village & home objects to English words using colorful visual charts across classrooms. Tap any poster below to zoom in and see how your child learns:',
+        p1Cap: 'Rural Home Words (चारपाई, मटका, चूल्हा)',
+        p1Sub: 'Hindi to English Picture Chart',
+        p2Cap: '36 Kitchen Utensils (बर्तनों के नाम)',
+        p2Sub: 'Real-Life Object Vocabulary',
+        p3Cap: 'Daily Spoken English Sentences',
+        p3Sub: 'Everyday Conversation Practice',
+        p4Cap: 'Fun & Visual Math Tables',
+        p4Sub: 'Easy Step-by-Step Memorization',
         fac2Title: 'Safe School Transport & Female Attendants',
         fac2Desc: 'Reliable door-to-door transport facility (buses and cabs) covering Chola and 28+ surrounding villages with trained drivers and caring female attendants.',
         fac3Title: 'Science & Computer Labs',
@@ -686,10 +832,10 @@
         badge1: 'CBSE इंग्लिश मीडियम',
         badge2: 'सुरक्षित ट्रांसपोर्ट सुविधा',
         badge3: 'विजुअल लर्निंग पोस्टर',
-        badge4: 'CCTV सुरक्षा व व्यक्तिगत ध्यान',
+        badge4: 'ज्ञानसेतु पैरेंट ऐप',
         heroCta: 'निःशुल्क कैंपस विज़िट / प्रवेश पूछताछ बुक करें',
         navAbout: 'उद्देश्य',
-        navCampus: 'सुविधाएं',
+        navCampus: 'शिक्षण विधि',
         navAcademics: 'कक्षाएं',
         navFees: 'फीस जानकारी',
         aboutHeading: 'अभिभावक पिनेकल ग्लोबल स्कूल पर भरोसा क्यों करते हैं?',
@@ -700,13 +846,30 @@
         pillar2Desc: 'आधुनिक शिक्षा के साथ भारतीय संस्कृति—बड़ों का सम्मान, प्रातःकालीन प्रार्थना सभा, योग और अनुशासित दिनचर्या।',
         pillar3Title: 'अनुभवी और समर्पित शिक्षक',
         pillar3Desc: 'योग्य CBSE शिक्षक जो हर बच्चे के होमवर्क पर व्यक्तिगत ध्यान देते हैं और अभिभावकों को नियमित प्रगति रिपोर्ट देते हैं।',
+        gsBadge: 'डिजिटल पैरेंट ऐप',
+        gsTitle: 'ज्ञानसेतु छात्र पोर्टल (GyanSetu App)',
+        gsDesc: 'प्रवेश (Admission) के बाद हर अभिभावक को ज्ञानसेतु ऐप का निजी लॉगिन ID और पासवर्ड दिया जाता है—जिससे बच्चे की हर खबर आपके मोबाइल पर रहती है:',
+        gsFeat1: 'रोज़ाना हाज़िरी (Attendance) अलर्ट',
+        gsFeat2: 'होमवर्क और स्कूल सूचनाएं',
+        gsFeat3: 'डिजिटल रिपोर्ट कार्ड',
+        gsFeat4: 'ऑनलाइन फीस रसीद',
+        gsDemoBtn: 'नए अभिभावक: ज्ञानसेतु ऐप का लाइव डेमो देखें',
+        gsLoginBtn: 'वर्तमान छात्र: ज्ञानसेतु लॉगिन खोलें',
         msgLabel: 'अभिभावकों के लिए संदेश',
         msgAuthor: 'प्रधानाचार्य की कलम से',
         msgQuote: '"हर बच्चे को बड़े शहरों जैसी बेहतरीन CBSE शिक्षा पाने का हक है। एक बार कैंपस अवश्य पधारें, शिक्षकों से मिलें और स्वयं फर्क देखें।"',
-        campusHeading: 'सुविधाएं और शिक्षण पद्धति',
+        campusHeading: 'विजुअल शिक्षण विधि और सुविधाएं',
         cctvBadge: '100% CCTV निगरानी',
-        fac1Title: 'विजुअल शिक्षण पद्धति (Vocab, GK और सामान्य शब्दों के पोस्टर)',
-        fac1Desc: 'हमारी कक्षाओं और गलियारों में अंग्रेजी शब्दावली (Vocabulary), रोज़मर्रा के सामान्य शब्दों, सामान्य ज्ञान (GK) और मुख्य विषयों के आकर्षक पोस्टर लगे हैं, जिससे बच्चे चलते-फिरते आसानी से सीखते हैं।',
+        methTitle: 'हम अंग्रेजी और गणित को इतना आसान कैसे बनाते हैं?',
+        methDesc: 'हम घर और गाँव की रोज़मर्रा की चीज़ों को रंगीन चित्रों के माध्यम से अंग्रेजी शब्दों से जोड़कर पढ़ाते हैं। किसी भी पोस्टर पर टच करके बड़ा देखें:',
+        p1Cap: 'सामान्य ग्रामीण घरेलू वस्तुएँ (चारपाई, मटका, चूल्हा)',
+        p1Sub: 'हिंदी से अंग्रेजी चित्र चार्ट',
+        p2Cap: '36 बर्तनों के नाम (Utensils Names)',
+        p2Sub: 'रोज़मर्रा की वस्तुओं की शब्दावली',
+        p3Cap: 'रोज़ बोले जाने वाले अंग्रेजी वाक्य',
+        p3Sub: 'बोलचाल का आसान अभ्यास',
+        p4Cap: 'रोचक और विजुअल पहाड़े (Math Tables)',
+        p4Sub: 'आसान तरीके से याद करने की विधि',
         fac2Title: 'सुरक्षित स्कूल ट्रांसपोर्ट व महिला सहायिका',
         fac2Desc: 'चोला और आसपास के 28+ गांवों से प्रशिक्षित ड्राइवरों और महिला सहायिकाओं के साथ घर तक सुरक्षित स्कूल ट्रांसपोर्ट (बस एवं कैब) सुविधा उपलब्ध।',
         fac3Title: 'साइंस और कंप्यूटर लैब',
@@ -754,7 +917,6 @@
       }
     };
 
-    // Grade-specific data in English & Hindi
     const gradeInfoData = {
       pre: {
         en: {
@@ -880,7 +1042,6 @@
       `;
     }
 
-    // Exact 2027-28 Fee Structure Calculation
     function calculateFeeEstimate() {
       const cls = document.getElementById('feeClassSelect').value;
 
@@ -919,7 +1080,6 @@
       window.open(`https://wa.me/${SCHOOL_WHATSAPP}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
     }
 
-    // Save Enquiry to Google Sheet + Prepare Instant WhatsApp Message
     async function handleFormSubmit(e) {
       e.preventDefault();
       const submitBtn = document.getElementById('submitBtn');
@@ -936,7 +1096,6 @@
         phone: document.getElementById('parentPhone').value.trim()
       };
 
-      // Send to Google Sheet if URL is configured
       if (GOOGLE_SHEET_WEBHOOK_URL && !GOOGLE_SHEET_WEBHOOK_URL.includes("PASTE_YOUR")) {
         try {
           await fetch(GOOGLE_SHEET_WEBHOOK_URL, {
